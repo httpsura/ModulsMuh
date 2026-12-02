@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 Y:\Vladislav_Kruchkov\scripts\c#\2Modul\2Modul\App.xaml
-2918274843
+3-1639179420
 21911007706
-22-1298770054
+24-909934767
 18286970851
-MainWindow.xaml;PartnerEditWindow.xaml;
+MainWindow.xaml;Pages\PartnerEditPage.xaml;Pages\PartnerHistoryPage.xaml;
 
-False
+True
 

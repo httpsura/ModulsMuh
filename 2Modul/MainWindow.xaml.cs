@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Navigation;
 using _2Modul.Models;
+using _2Modul.Pages;
 
 namespace _2Modul
 {
@@ -74,18 +76,21 @@ namespace _2Modul
 
         private void AddPartnerButton_Click(object sender, RoutedEventArgs e)
         {
-            PartnerEditWindow window = new PartnerEditWindow(null);
-            window.ShowDialog();
-            LoadPartners();
+            MainFrame.Navigate(new PartnerEditPage(null));
         }
 
         private void PartnersListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            PartnerCardItem item = PartnersListView.SelectedItem as PartnerCardItem;
-            if (item != null)
+            if (PartnersListView.SelectedItem is PartnerCardItem item)
             {
-                PartnerEditWindow window = new PartnerEditWindow(item.IDPartner);
-                window.ShowDialog();
+                MainFrame.Navigate(new PartnerEditPage(item.IDPartner));
+            }
+        }
+
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            if (MainFrame.Content == null)
+            {
                 LoadPartners();
             }
         }

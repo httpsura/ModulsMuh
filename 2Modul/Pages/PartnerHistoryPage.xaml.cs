@@ -10,18 +10,24 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace _2Modul
+namespace _2Modul.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для PartnerHistoryWindow.xaml
-    /// </summary>
-    public partial class PartnerHistoryWindow : Window
+    public partial class PartnerHistoryPage : Page
     {
-        public PartnerHistoryWindow()
+        public PartnerHistoryPage()
         {
             InitializeComponent();
+        }
+
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
         }
     }
 }
